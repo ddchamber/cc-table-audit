@@ -14,9 +14,10 @@ import os
 import sys
 import time
 import urllib.request
+from databricks_cli_auth import databricks_token  # CLI sign-in; see ~/.claude/lib/databricks_cli_auth.py
 
 DATABRICKS_HOST: str = os.environ["DATABRICKS_HOST"].rstrip("/")
-DATABRICKS_TOKEN: str = os.environ["DATABRICKS_TOKEN"]
+DATABRICKS_TOKEN: str = databricks_token()
 
 
 def call_api(method: str, path: str, body: dict | None = None) -> dict:
